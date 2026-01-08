@@ -1,0 +1,59 @@
+# AI服务配置文件示例
+# 复制此文件为 config.yaml 并填入实际的API Key
+
+# 默认使用的模型
+default_model: "deepseek"
+
+# 模型配置
+models:
+  # DeepSeek模型配置
+  deepseek:
+    name: "DeepSeek"
+    provider: "deepseek"
+    api_key: "your_deepseek_api_key_here"  # 请替换为实际的API Key
+    api_url: "https://api.deepseek.com/v1/chat/completions"
+    default_model: "deepseek-chat"
+    temperature: 0.3
+    max_tokens: 4096
+    timeout: 30
+    enabled: true
+  
+  # OpenAI模型配置（预留）
+  openai:
+    name: "OpenAI"
+    provider: "openai"
+    api_key: "your_openai_api_key_here"  # 请替换为实际的API Key
+    api_url: "https://api.openai.com/v1/chat/completions"
+    default_model: "gpt-4"
+    temperature: 0.3
+    max_tokens: 4096
+    timeout: 30
+    enabled: false
+  
+  # 通义千问模型配置（预留）
+  qwen:
+    name: "通义千问"
+    provider: "qwen"
+    api_key: "your_qwen_api_key_here"  # 请替换为实际的API Key
+    api_url: "https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation"
+    default_model: "qwen-turbo"
+    temperature: 0.3
+    max_tokens: 4096
+    timeout: 30
+    enabled: false
+
+# OCR配置
+ocr:
+  provider: "deepseek"  # deepseek, baidu, tencent
+  deepseek:
+    api_key: "your_deepseek_api_key_here"
+    api_url: "https://api.deepseek.com/v1/ocr"
+    enabled: true
+
+# 服务配置
+service:
+  port: 8000
+  host: "0.0.0.0"
+  log_level: "INFO"
+
+

@@ -1,0 +1,63 @@
+server:
+  port: 8082
+  servlet:
+    context-path: /api/v1
+
+spring:
+  application:
+    name: parsing-service
+  
+  # MySQL配置
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/insurance_compliance?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: root
+    password: mysql
+  
+  # JPA配置
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+  
+  # MongoDB配置（已禁用，当前版本不使用MongoDB）
+  # data:
+  #   mongodb:
+  #     host: localhost
+  #     port: 27017
+  #     database: insurance_compliance
+  
+  # 文件上传配置
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 100MB
+      max-request-size: 100MB
+
+# AI服务配置
+ai:
+  service:
+    url: http://localhost:8000
+    ocr-url: http://localhost:8000/api/v1/ai/ocr
+    timeout: 300000  # 超时时间：300秒（5分钟），大文档需要更长时间
+
+# Feign客户端配置
+feign:
+  client:
+    config:
+      default:
+        connectTimeout: 5000  # 连接超时：5秒
+        readTimeout: 300000  # 读取超时：300秒（5分钟）
+      ai-service:
+        connectTimeout: 5000
+        readTimeout: 300000
+
+# 日志配置
+logging:
+  level:
+    root: INFO
+    com.insurance: DEBUG
+

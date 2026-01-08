@@ -1,0 +1,93 @@
+server:
+  port: 8086
+  servlet:
+    context-path: /api/v1
+
+spring:
+  application:
+    name: clause-generation-service
+  
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+  
+  datasource:
+    url: jdbc:mysql://localhost:3306/insurance_compliance?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai
+    username: root
+    password: mysql
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 5
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQL8Dialect
+        format_sql: true
+    open-in-view: false
+
+# LLM配置
+llm:
+  # DeepSeek API配置
+  deepseek:
+    api-url: https://api.deepseek.com/v1/chat/completions
+    api-key: sk-a235a306a2f8407b8e9ff8d076f59325
+    model: deepseek-chat
+    timeout: 300000 # 5分钟
+    max-retries: 3
+  
+  # 豆包API配置（备用）
+  doubao:
+    api-url: https://ark.cn-beijing.volces.com/api/v3/chat/completions
+    api-key: cfdeb65d-64ad-490c-b4ef-b229cd3fd307
+    model: ep-20241215230730-abc123
+  
+  # 千问API配置（备用）
+  qianwen:
+    api-url: https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation
+    api-key: ${QIANWEN_API_KEY:}
+    model: qwen-turbo
+
+# 产品数据服务配置
+product-data:
+  service-url: http://localhost:8085/api/v1
+
+# 合规检查服务配置
+compliance:
+  service-url: http://localhost:8084/api/v1/compliance
+
+# Feign客户端配置
+feign:
+  client:
+    config:
+      default:
+        connectTimeout: 10000  # 连接超时：10秒
+        readTimeout: 180000    # 读取超时：180秒（3分钟）
+      compliance-service:
+        connectTimeout: 10000  # 连接超时：10秒
+        readTimeout: 180000    # 读取超时：180秒（3分钟，合规检查可能需要较长时间）
+
+# 文件导出配置
+export:
+  word:
+    template-path: templates/word-template.docx
+    output-path: exports/word
+  pdf:
+    font-path: fonts/simhei.ttf
+    output-path: exports/pdf
+
+logging:
+  level:
+    com.insurance.clausegeneration: INFO
+    org.springframework.web: INFO
+    org.hibernate.SQL: DEBUG
+

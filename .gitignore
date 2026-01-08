@@ -1,0 +1,70 @@
+# Java
+*.class
+*.log
+*.jar
+*.war
+*.ear
+*.zip
+target/
+.mvn/
+mvnw
+mvnw.cmd
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+.venv
+*.egg-info/
+dist/
+build/
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+dist/
+.nuxt/
+.output/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*.swn
+.DS_Store
+
+# 配置文件
+application-local.yml
+application-dev.yml
+*.env
+*.env.local
+
+# AI服务配置文件（包含敏感信息）
+ai-service/config.yaml
+!ai-service/config.yaml.example
+
+# 日志文件
+logs/
+*.log
+
+# 临时文件
+tmp/
+temp/
+*.tmp
+
+# 数据库
+*.db
+*.sqlite
+
+# 文档生成
+docs/_build/
+

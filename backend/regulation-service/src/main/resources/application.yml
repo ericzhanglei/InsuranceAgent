@@ -1,0 +1,87 @@
+server:
+  port: 8081
+  servlet:
+    context-path: /api/v1
+
+spring:
+  application:
+    name: regulation-service
+  
+  # 禁用Nacos自动配置
+  cloud:
+    nacos:
+      discovery:
+        enabled: false
+  
+  # MySQL配置
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/insurance_compliance?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: root
+    password: mysql
+  
+  # JPA配置
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+  
+  # MongoDB和Redis配置
+  data:
+    mongodb:
+      host: localhost
+      port: 27017
+      database: insurance_compliance
+    redis:
+      host: localhost
+      port: 6379
+      password: 
+      database: 0
+      timeout: 3000ms
+      lettuce:
+        pool:
+          max-active: 8
+          max-idle: 8
+          min-idle: 0
+  
+  # Elasticsearch配置
+  elasticsearch:
+    uris: http://localhost:9200
+  
+
+# 日志配置
+logging:
+  level:
+    root: INFO
+    com.insurance: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+  file:
+    name: logs/regulation-service.log
+    max-size: 10MB
+    max-history: 30
+
+# 文件上传配置
+spring.servlet.multipart:
+  enabled: true
+  max-file-size: 100MB
+  max-request-size: 100MB
+
+# AI服务配置
+ai:
+  service:
+    url: http://localhost:8000
+    timeout: 30000
+
+# 对象存储配置
+oss:
+  endpoint: http://localhost:9000
+  access-key: minioadmin
+  secret-key: minioadmin
+  bucket-name: compliance-documents
+
